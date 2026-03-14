@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arshdeep Singh · Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f7fc;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #1e2b37;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.25);
+      overflow: hidden;
+      padding: 2.5rem 2rem;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #0b2b40;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border-left: 6px solid #0f4c81;
+      padding-left: 1.2rem;
+      margin: 2.5rem 0 1.8rem 0;
+      color: #0b2b40;
+    }
+
+    h3 {
+      font-weight: 600;
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+      color: #14364d;
+    }
+
+    p {
+      color: #31485c;
+    }
+
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+      background: #e9f0f9;
+      border-radius: 2rem;
+      padding: 2rem 2.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .profile-pic {
+      flex: 0 0 160px;
+    }
+
+    .profile-pic img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 12px 18px -8px rgba(0, 40, 70, 0.2);
+    }
+
+    .bio {
+      flex: 1;
+    }
+
+    .bio p {
+      font-size: 1.08rem;
+      max-width: 760px;
+      margin-top: 0.6rem;
+    }
+
+    .edu-tag {
+      display: inline-block;
+      background: #0f4c81;
+      color: white;
+      font-weight: 500;
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      margin-right: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .work-badge {
+      background: #334e68;
+      color: white;
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .projects-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+    .project-card {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      box-shadow: 0 12px 24px -12px rgba(0, 32, 64, 0.15);
+      overflow: hidden;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(15, 76, 129, 0.1);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 30px -12px rgba(15, 76, 129, 0.2);
+    }
+
+    .video-placeholder,
+    .pdf-placeholder {
+      background: #0b1f2b;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .video-placeholder video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #0b1f2b;
+    }
+
+    .pdf-placeholder {
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      text-align: center;
+      background: linear-gradient(145deg, #15344d, #0b1f2b);
+    }
+
+    .pdf-placeholder i {
+      font-size: 3rem;
+      color: #ffffffcc;
+    }
+
+    .pdf-placeholder a {
+      display: inline-block;
+      text-decoration: none;
+      color: #0b2b40;
+      background: white;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .pdf-placeholder a:hover {
+      background: #dfeaf5;
+    }
+
+    .project-info {
+      padding: 1.5rem 1.5rem 1.8rem;
+    }
+
+    .project-section-label {
+      font-weight: 700;
+      color: #0f4c81;
+      margin-top: 0.9rem;
+      display: block;
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 0.8rem 0;
+    }
+
+    .tool-tag {
+      background: #e1ecf5;
+      color: #0f4c81;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      letter-spacing: 0.01em;
+    }
+
+    .results-list {
+      margin-top: 0.7rem;
+      padding-left: 1.2rem;
+      color: #23425b;
+    }
+
+    .results-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .skills-section {
+      background: linear-gradient(145deg, #f0f6fd, #ffffff);
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 8px 20px -14px rgba(0, 32, 64, 0.18);
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .skill-item {
+      background: #e7f0f9;
+      color: #0f4c81;
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(15, 76, 129, 0.08);
+    }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .cert-card {
+      background: #f8fafd;
+      border-radius: 1.5rem;
+      padding: 1.25rem;
+      border-left: 6px solid transparent;
+      box-shadow: 0 6px 14px #e2ecf6;
+      transition: 0.2s;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 24px -12px rgba(15, 76, 129, 0.18);
+    }
+
+    .cert-card:nth-child(1) { border-left-color: #DB4437; }
+    .cert-card:nth-child(2) { border-left-color: #F9AB00; }
+    .cert-card:nth-child(3) { border-left-color: #4285F4; }
+
+    .cert-image {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 1rem;
+      border: 1px solid #dde7f1;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+    }
+
+    .cert-link {
+      display: inline-block;
+      margin-top: 0.8rem;
+      text-decoration: none;
+      color: white;
+      background: #0f4c81;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .cert-link:hover {
+      background: #1c5b91;
+    }
+
+    .achievement-block {
+      background: #fbfdff;
+      border-radius: 1.5rem;
+      padding: 1.6rem 2rem;
+      border: 1px solid #dae6f2;
+      margin-top: 1rem;
+    }
+
+    .exp-item {
+      display: inline-block;
+      background: #e4ebf5;
+      border-radius: 40px;
+      padding: 0.45rem 1.2rem;
+      margin: 0.35rem 0.7rem 0.35rem 0;
+      font-weight: 500;
+      color: #24445e;
+    }
+
+    .contact-social {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem 3rem;
+      background: linear-gradient(145deg, #f0f6fd, #ffffff);
+      border-radius: 2rem;
+      padding: 2rem 2.5rem;
+      margin: 2rem 0 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.1rem;
+      color: #1f3a50;
+    }
+
+    .contact-item i {
+      width: 2rem;
+      color: #0f4c81;
+      font-size: 1.4rem;
+    }
+
+    .contact-item a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #0a2940;
+      color: white;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: 0.15s;
+      box-shadow: 0 6px 14px rgba(10, 41, 64, 0.2);
+    }
+
+    .social-links a i {
+      font-size: 1.6rem;
+    }
+
+    .social-links a:hover {
+      background: #1f4b74;
+      transform: scale(1.02);
+    }
+
+    hr {
+      border: 1px solid #cbdbe9;
+      margin: 2rem 0 1rem;
+      opacity: 0.5;
+    }
+
+    .small-note {
+      color: #2e506e;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1rem 0 0.4rem;
+      color: #4c6780;
+      font-size: 0.96rem;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 1.5rem;
+      }
+
+      h1 {
+        font-size: 2.1rem;
+      }
+
+      h2 {
+        font-size: 1.6rem;
+      }
+
+      .about-grid {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .contact-social {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .profile-pic {
+        flex: unset;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO / ABOUT -->
+    <h1>Arshdeep Singh</h1>
+    <div class="about-grid">
+      <div class="profile-pic">
+        <img src="arshdeeppfp.jpeg" alt="Portrait of Arshdeep Singh" onerror="this.src='https://via.placeholder.com/160x160?text=Arshdeep'">
+      </div>
+      <div class="bio">
+        <p><strong>📢 Advertising & Marketing Communications Student</strong></p>
+
+        <p>
+          I am a student in the Advertising and Marketing Communications program at Georgian College, passionate about digital marketing, search advertising, analytics, and creating campaigns that connect brands with the right audience. With experience in customer service and retail at Honda and Dollarama, I have developed strong communication, teamwork, and problem-solving skills. My goal is to build a career in digital marketing through data-driven campaigns that improve visibility and engagement.
+        </p>
+
+        <div style="margin-top: 1rem;">
+          <span class="edu-tag"><i class="fas fa-graduation-cap"></i> Georgian College · 2024–2026</span>
+          <span class="work-badge"><i class="fas fa-briefcase"></i> Honda · Dollarama</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- YOUR WORK -->
+    <h2>📂 Your Work</h2>
+    <div class="projects-grid">
+
+      <!-- Project 1 -->
+      <div class="project-card">
+        <div class="video-placeholder">
+          <video controls poster="">
+            <source src="arshproject1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="project-info">
+          <h3>Search Campaign – Honda Winter Drive</h3>
+
+          <span class="project-section-label">Objective:</span>
+          <p>Promote seasonal winter service specials using paid search advertising.</p>
+
+          <span class="project-section-label">Strategy:</span>
+          <p>
+            Used Google Ads Keyword Planner to target high-intent service keywords and supported campaign
+            measurement with tracking through GTM.
+          </p>
+
+          <div class="tools">
+            <span class="tool-tag">Google Ads</span>
+            <span class="tool-tag">Keyword Planner</span>
+            <span class="tool-tag">Google Tag Manager</span>
+          </div>
+
+          <span class="project-section-label">Results:</span>
+          <ul class="results-list">
+            <li>34% increase in click-through rate</li>
+            <li>22% lower cost per acquisition</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card">
+        <div class="video-placeholder">
+          <video controls poster="">
+            <source src="project2.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="project-info">
+          <h3>AI Performance Campaign – Dollarama Smart Promo</h3>
+
+          <span class="project-section-label">Objective:</span>
+          <p>Improve campaign reach and return on ad spend through AI-supported performance advertising.</p>
+
+          <span class="project-section-label">Strategy:</span>
+          <p>
+            Used analytics insights and AI-powered optimization ideas to improve audience targeting,
+            ad delivery, and campaign efficiency.
+          </p>
+
+          <div class="tools">
+            <span class="tool-tag">AI Performance</span>
+            <span class="tool-tag">Analytics</span>
+            <span class="tool-tag">Campaign Optimization</span>
+          </div>
+
+          <span class="project-section-label">Results:</span>
+          <ul class="results-list">
+            <li>3.2x return on ad spend (ROAS)</li>
+            <li>1.8M impressions generated</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Project 3 PDF -->
+      <div class="project-card">
+        <div class="pdf-placeholder">
+          <i class="fas fa-file-pdf"></i>
+          <p>Project PDF</p>
+          <a href="project3.pdf" target="_blank" rel="noopener noreferrer">Open Project PDF</a>
+        </div>
+        <div class="project-info">
+          <h3>Nike “Run Your Story” Social Media Campaign</h3>
+
+          <span class="project-section-label">Objective:</span>
+          <p>Create a social-media marketing campaign that connects Nike with younger audiences and increases engagement among Gen Z users who often skip traditional advertisements.</p>
+
+          <span class="project-section-label">Strategy:</span>
+          <p>The series would include 8 short episodes (60–90 seconds) and would be distributed through TikTok and Instagram Reels, which are popular platforms among younger audiences.</p>
+
+          <div class="tools">
+            <span class="tool-tag">TikTok</span>
+            <span class="tool-tag">Instagram</span>
+            <span class="tool-tag">Social Media Storytelling</span>
+          </div>
+
+          <span class="project-section-label">Results:</span>
+          <ul class="results-list">
+            <li>Engagement rate on short-form videos</li>
+            <li>Hashtag usage and user-generated content</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Project 4 PDF -->
+      <div class="project-card">
+        <div class="pdf-placeholder">
+          <i class="fas fa-file-pdf"></i>
+          <p>Project PDF</p>
+          <a href="project4.pdf" target="_blank" rel="noopener noreferrer">Open Project PDF</a>
+        </div>
+        <div class="project-info">
+          <h3>Social Media Advertising Campaign – The Babysitting Course</h3>
+
+          <span class="project-section-label">Objective:</span>
+          <p>Develop a social media advertising campaign to promote an online babysitting training course. The goal of the campaign was to increase awareness, encourage course enrollment, and build trust with teenagers interested in learning babysitting skills.</p>
+
+          <span class="project-section-label">Strategy:</span>
+          <p>The campaign used a series of engaging and educational social media posts designed for platforms such as Instagram, Facebook, and Twitter. Each post focused on a different aspect of the babysitting course to attract attention and provide useful information.</p>
+
+          <div class="tools">
+            <span class="tool-tag">Instagram</span>
+            <span class="tool-tag">Facebook</span>
+            <span class="tool-tag">Twitter</span>
+          </div>
+
+          <span class="project-section-label">Results:</span>
+          <ul class="results-list">
+            <li>Social media engagement (likes, comments, shares)</li>
+            <li>Click-through rate to the course sign-up page</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SKILLS -->
+    <h2>⭐ Skills</h2>
+    <div class="skills-section">
+      <p class="small-note">
+        These are the key marketing and communication skills I have developed through academic work,
+        certifications, and practical experience.
+      </p>
+
+      <div class="skills-grid">
+        <span class="skill-item">Google Ads</span>
+        <span class="skill-item">Search Engine Marketing (SEM)</span>
+        <span class="skill-item">Marketing Analytics</span>
+        <span class="skill-item">Campaign Strategy</span>
+        <span class="skill-item">Customer Engagement</span>
+        <span class="skill-item">Digital Advertising</span>
+        <span class="skill-item">Keyword Research</span>
+        <span class="skill-item">Communication Skills</span>
+        <span class="skill-item">Teamwork</span>
+        <span class="skill-item">Retail Sales Support</span>
+      </div>
+    </div>
+
+    <!-- AWARDS & CERTIFICATIONS -->
+    <h2>📜 Awards & Certifications</h2>
+    <div class="certs-grid">
+
+      <!-- Certificate 1 -->
+      <div class="cert-card">
+        <img src="certificate1.png" alt="Google Ads AI-Powered Performance certificate" class="cert-image" onerror="this.src='https://via.placeholder.com/500x300?text=Certificate+1'">
+        <h3>Google Ads AI-Powered Performance Certification</h3>
+        <p><strong>Issued to:</strong> Arsh Deep</p>
+        <p><strong>Issue Date:</strong> March 4, 2026</p>
+        <p><strong>Expiry Date:</strong> March 4, 2027</p>
+        <p><strong>Certificate ID:</strong> 176126264</p>
+        <a href="certificate1.png" target="_blank" rel="noopener noreferrer" class="cert-link">View Certificate</a>
+      </div>
+
+      <!-- Certificate 2 -->
+      <div class="cert-card">
+        <img src="certificate2.png" alt="Google Analytics certificate" class="cert-image" onerror="this.src='https://via.placeholder.com/500x300?text=Certificate+2'">
+        <h3>Google Analytics Certification</h3>
+        <p><strong>Issued to:</strong> Arsh Deep</p>
+        <p><strong>Issue Date:</strong> January 29, 2026</p>
+        <p><strong>Expiry Date:</strong> January 29, 2027</p>
+        <p><strong>Certificate ID:</strong> 172908413</p>
+        <a href="certificate2.png" target="_blank" rel="noopener noreferrer" class="cert-link">View Certificate</a>
+      </div>
+
+    </div>
+
+    <div class="achievement-block">
+      <i class="fas fa-trophy" style="color:#0f4c81; font-size: 1.8rem; margin-right: 1rem; vertical-align: middle;"></i>
+      <span style="font-weight: 600; font-size: 1.3rem;">Additional Highlights</span>
+      <div style="margin-top: 1rem;">
+        <span class="exp-item"><i class="fas fa-certificate"></i> Google Certified</span>
+        <span class="exp-item"><i class="fas fa-store"></i> Dollarama Experience</span>
+        <span class="exp-item"><i class="fas fa-car"></i> Honda Customer Service</span>
+        <span class="exp-item"><i class="fas fa-bullhorn"></i> Georgian College Student</span>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <h2>📞 Contact Information</h2>
+    <div class="contact-social">
+      <div class="contact-details">
+        <div class="contact-item">
+          <i class="fas fa-user"></i>
+          <span>Arshdeep Singh</span>
+        </div>
+
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:Arsmaholi13@gmail.com">Arsmaholi13@gmail.com</a>
+        </div>
+
+        <div class="contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <a href="tel:19059049613">905-904-9613</a>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/arshdeep-singh-867255326?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin"></i> LinkedIn Profile
+        </a>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <p>© 2026 Arshdeep Singh – Marketing Portfolio</p>
+      <p>Advertising & Marketing Communications Student | Georgian College</p>
+    </div>
+  </div>
+</body>
+</html>
